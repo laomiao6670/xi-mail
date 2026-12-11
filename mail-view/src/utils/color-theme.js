@@ -8,7 +8,7 @@ export function applyColorTheme(theme) {
     return
   }
 
-  root.dataset.colorTheme = theme || 'indigo'
+  root.dataset.colorTheme = theme || 'obsidian'
   root.style.removeProperty('--xi-custom-primary')
 }
 
