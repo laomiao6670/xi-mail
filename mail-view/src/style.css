@@ -233,6 +233,7 @@
 @import './themes/amber.css';
 @import './themes/sky.css';
 @import './themes/purple.css';
+@import './themes/obsidian.css';
 
 [data-color-theme="custom"] {
   --el-color-primary: var(--xi-custom-primary);
