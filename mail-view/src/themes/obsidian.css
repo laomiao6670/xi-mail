@@ -79,3 +79,89 @@
   --choose-account-background: #2a2140;
   --email-scroll-content-color: rgba(199,189,255,0.40);
 }
+
+/* ── Login page: Obsidian Prism (overrides hardcoded template colors) ── */
+html[data-color-theme="obsidian"] .login-page {
+  background:
+    radial-gradient(120% 90% at 85% -10%, rgba(109,40,217,0.35) 0%, transparent 55%),
+    radial-gradient(90% 70% at 0% 110%, rgba(37,99,235,0.22) 0%, transparent 55%),
+    radial-gradient(60% 50% at 50% 45%, rgba(167,139,250,0.10) 0%, transparent 65%),
+    linear-gradient(160deg, #12101c 0%, #08070e 70%) !important;
+  color: #e8e6f2;
+}
+html[data-color-theme="obsidian"] .login-page .auth-card {
+  background: linear-gradient(150deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015) 45%) !important;
+  border: 1px solid rgba(167,139,250,0.28) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08) !important;
+  backdrop-filter: blur(14px);
+  color: #e8e6f2;
+  padding: 34px 30px !important;
+}
+html[data-color-theme="obsidian"] .login-page .card-heading h2,
+html[data-color-theme="obsidian"] .login-page .app-name { color: #f2f0fb !important; }
+html[data-color-theme="obsidian"] .login-page .card-heading p,
+html[data-color-theme="obsidian"] .login-page .field label,
+html[data-color-theme="obsidian"] .login-page .page-footer a,
+html[data-color-theme="obsidian"] .login-page .reg-key-hint { color: #9d97c4 !important; }
+html[data-color-theme="obsidian"] .login-page .tab-bar { border-color: rgba(167,139,250,0.25) !important; background: transparent !important; }
+html[data-color-theme="obsidian"] .login-page .tab { color: #9d97c4 !important; }
+html[data-color-theme="obsidian"] .login-page .tab.active {
+  color: #fff !important; background: rgba(139,92,246,0.22) !important;
+  border-bottom-color: #a78bfa !important; box-shadow: none !important;
+}
+html[data-color-theme="obsidian"] .login-page .input-main.standalone,
+html[data-color-theme="obsidian"] .login-page .input-group {
+  background: rgba(18,16,28,0.72) !important;
+  border: 1px solid rgba(167,139,250,0.30) !important;
+  border-radius: 10px !important;
+}
+html[data-color-theme="obsidian"] .login-page .input-main.standalone:focus-within,
+html[data-color-theme="obsidian"] .login-page .input-group:focus-within {
+  background: rgba(26,21,46,0.85) !important;
+  border-color: #a78bfa !important;
+  box-shadow: 0 0 0 3px rgba(139,92,246,0.25) !important;
+}
+html[data-color-theme="obsidian"] .login-page .input-main input { color: #ece9f7 !important; background: transparent !important; }
+html[data-color-theme="obsidian"] .login-page .input-main input::placeholder { color: #6f6899 !important; }
+html[data-color-theme="obsidian"] .login-page .input-icon,
+html[data-color-theme="obsidian"] .login-page .toggle-pwd { color: #a78bfa !important; }
+html[data-color-theme="obsidian"] .login-page .input-suffix {
+  color: #c4b5fd !important; background: transparent !important;
+  border-left: 1px solid rgba(167,139,250,0.25) !important;
+}
+html[data-color-theme="obsidian"] .login-page .primary-btn {
+  background: linear-gradient(120deg, #2563eb, #7c3aed 55%, #db2777) !important;
+  color: #fff !important; border: 0 !important; border-radius: 10px !important;
+  box-shadow: 0 10px 28px rgba(124,58,237,0.45) !important;
+}
+html[data-color-theme="obsidian"] .login-page .primary-btn:hover:not(:disabled) {
+  background: linear-gradient(120deg, #38bdf8, #8b5cf6 55%, #ec4899) !important;
+  filter: none !important;
+}
+html[data-color-theme="obsidian"] .login-page .social-btn {
+  color: #e8e6f2 !important; background: rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(167,139,250,0.30) !important; border-radius: 10px !important;
+}
+html[data-color-theme="obsidian"] .login-page .divider { color: #8b85b5 !important; }
+html[data-color-theme="obsidian"] .login-page .divider::before,
+html[data-color-theme="obsidian"] .login-page .divider::after { background: rgba(167,139,250,0.25) !important; }
+html[data-color-theme="obsidian"] .login-page .logo-icon {
+  background: conic-gradient(from 210deg, #7dd3fc, #a78bfa, #f472b6, #7dd3fc) !important;
+}
+/* Editorial scene (newspaper masthead) → obsidian */
+html[data-color-theme="obsidian"] .editorial-scene { color: #e8e6f2 !important; }
+html[data-color-theme="obsidian"] .editorial-masthead { border-bottom: 4px double rgba(167,139,250,0.55) !important; }
+html[data-color-theme="obsidian"] .editorial-copy p,
+html[data-color-theme="obsidian"] .editorial-lines { color: #9d97c4 !important; }
+html[data-color-theme="obsidian"] .editorial-copy h2 i { color: #f472b6 !important; }
+html[data-color-theme="obsidian"] .editorial-postmark { border-color: rgba(167,139,250,0.5) !important; color: #a78bfa !important; }
+html[data-color-theme="obsidian"] .editorial-lines i { background: rgba(167,139,250,0.35) !important; }
+html[data-color-theme="obsidian"] .editorial-bottom i { background: rgba(167,139,250,0.30) !important; }
+/* Minimal masthead */
+html[data-color-theme="obsidian"] .minimal-brand { color: #f2f0fb !important; }
+html[data-color-theme="obsidian"] .minimal-edition { color: #8b85b5 !important; }
+html[data-color-theme="obsidian"] .template-minimal::before {
+  border-color: rgba(167,139,250,0.10) !important;
+  box-shadow: 0 0 0 80px rgba(167,139,250,0.03), 0 0 0 160px rgba(167,139,250,0.02) !important;
+}
