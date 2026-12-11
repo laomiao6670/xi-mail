@@ -1,0 +1,210 @@
+import BizError from '../error/biz-error';
+import orm from '../entity/orm';
+import { v4 as uuidv4 } from 'uuid';
+import { and, asc, desc, eq, sql } from 'drizzle-orm';
+import saltHashUtils from '../utils/crypto-utils';
+import cryptoUtils from '../utils/crypto-utils';
+import emailUtils from '../utils/email-utils';
+import roleService from './role-service';
+import verifyUtils from '../utils/verify-utils';
+import { t } from '../i18n/i18n';
+import settingService from './setting-service';
+import reqUtils from '../utils/req-utils';
+import dayjs from 'dayjs';
+import { isDel, roleConst, userConst } from '../const/entity-const';
+import email from '../entity/email';
+import userService from './user-service';
+import KvConst from '../const/kv-const';
+import subWorkerService from './sub-worker-service';
+import securityRateLimit from './security-rate-limit-service';
+import { assertStrongPassword } from '../utils/password-policy';
+import { checkPasswordLogin, recordPasswordLoginFailure } from './password-login-policy';
+
+const publicService = {
+
+	async emailList(c, params) {
+
+		let { toEmail, content, subject, sendName, sendEmail, timeSort, num, size, type , isDel } = params
+
+		await subWorkerService.syncAll(c);
+
+		const query = orm(c).select({
+				emailId: email.emailId,
+				sendEmail: email.sendEmail,
+				sendName: email.name,
+				subject: email.subject,
+				toEmail: email.toEmail,
+				toName: email.toName,
+				type: email.type,
+				createTime: email.createTime,
+				content: email.content,
+				text: email.text,
+				isDel: email.isDel,
+		}).from(email)
+
+		if (!size) {
+			size = 20
+		}
+
+		if (!num) {
+			num = 1
+		}
+
+		size = Number(size);
+		num = Number(num);
+
+		num = (num - 1) * size;
+
+		let conditions = []
+
+		if (toEmail) {
+			conditions.push(sql`${email.toEmail} COLLATE NOCASE LIKE ${toEmail}`)
+		}
+
+		if (sendEmail) {
+			conditions.push(sql`${email.sendEmail} COLLATE NOCASE LIKE ${sendEmail}`)
+		}
+
+		if (sendName) {
+			conditions.push(sql`${email.name} COLLATE NOCASE LIKE ${sendName}`)
+		}
+
+		if (subject) {
+			conditions.push(sql`${email.subject} COLLATE NOCASE LIKE ${subject}`)
+		}
+
+		if (content) {
+			conditions.push(sql`${email.content} COLLATE NOCASE LIKE ${content}`)
+		}
+
+		if (type || type === 0) {
+			conditions.push(eq(email.type, type))
+		}
+
+		if (isDel || isDel === 0) {
+			conditions.push(eq(email.isDel, isDel))
+		}
+
+		if (conditions.length === 1) {
+			query.where(...conditions)
+		} else if (conditions.length > 1) {
+			query.where(and(...conditions))
+		}
+
+		if (timeSort === 'asc') {
+			query.orderBy(asc(email.emailId));
+		} else {
+			query.orderBy(desc(email.emailId));
+		}
+
+		return query.limit(size).offset(num);
+
+	},
+
+	async addUser(c, params) {
+		const list = params?.list;
+
+		if (!Array.isArray(list) || list.length > 100) throw new BizError(t('paramsError'));
+		if (list.length === 0) return;
+
+		for (const emailRow of list) {
+			if (!emailRow || typeof emailRow.email !== 'string' || emailRow.email.length > 320 || !verifyUtils.isEmail(emailRow.email)) {
+				throw new BizError(t('notEmail'));
+			}
+			emailRow.email = emailRow.email.trim().toLowerCase();
+			if (emailRow.password !== undefined && emailRow.password !== null && emailRow.password !== '') assertStrongPassword(emailRow.password);
+			if (emailRow.roleName !== undefined && typeof emailRow.roleName !== 'string') throw new BizError(t('paramsError'));
+
+			const setting = await settingService.query(c);
+			if (!settingService.isDomainValid(setting, emailUtils.getDomain(emailRow.email))) {
+				throw new BizError(t('notEmailDomain'));
+			}
+
+			const { salt, hash } = await saltHashUtils.hashPassword(
+				emailRow.password || cryptoUtils.genRandomPwd()
+			);
+
+			emailRow.salt = salt;
+			emailRow.hash = hash;
+		}
+
+
+		const activeIp = reqUtils.getIp(c);
+		const { os, browser, device } = reqUtils.getUserAgent(c);
+		const activeTime = dayjs().format('YYYY-MM-DD HH:mm:ss');
+
+		const roleList = await roleService.roleSelectUse(c);
+		const defRole = roleList.find(roleRow => roleRow.isDefault === roleConst.isDefault.OPEN);
+
+		const userList = [];
+
+		for (const emailRow of list) {
+			let { email, hash, salt, roleName } = emailRow;
+			let type = defRole.roleId;
+
+			if (roleName) {
+				const roleRow = roleList.find(role => role.name === roleName);
+				type = roleRow ? roleRow.roleId : type;
+			}
+
+			const userSql = `INSERT INTO user (email, password, salt, type, os, browser, active_ip, create_ip, device, active_time, create_time)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+
+			const accountSql = `INSERT INTO account (email, name, user_id)
+			VALUES (?, ?, (SELECT user_id FROM user WHERE email = ?));`;
+
+			userList.push(c.env.db.prepare(userSql).bind(email,hash,salt,type,os,browser,activeIp,activeIp,device,activeTime,activeTime));
+			userList.push(c.env.db.prepare(accountSql).bind(email,emailUtils.getName(email),email));
+
+		}
+
+
+		try {
+			await c.env.db.batch(userList);
+		} catch (e) {
+			if(e.message.includes('SQLITE_CONSTRAINT')) {
+				throw new BizError(t('emailExistDatabase'))
+			} else {
+				throw e
+			}
+		}
+
+	},
+
+	async genToken(c, params) {
+
+		await this.verifyUser(c, params)
+
+		const uuid = uuidv4();
+
+		await c.env.kv.put(KvConst.PUBLIC_KEY, uuid);
+
+		return {token: uuid}
+	},
+
+	async verifyUser(c, params) {
+
+		const email = typeof params?.email === 'string' ? params.email.trim().toLowerCase() : '';
+		const password = params?.password;
+		if (!email || email.length > 320 || typeof password !== 'string' || !password || password.length > 256)
+			throw new BizError(t('invalidCredentials'));
+		await checkPasswordLogin(c, email, params.token);
+
+		const userRow = await userService.selectByEmailIncludeDel(c, email);
+
+		// 三种失败统一文案，避免用于枚举管理员邮箱
+		const valid = await cryptoUtils.verifyPassword(password, userRow?.salt || 'xi-mail-login-dummy-salt', userRow?.password || cryptoUtils.DUMMY_HASH);
+		if (email !== c.env.admin.toLowerCase() || !userRow || userRow.isDel === isDel.DELETE || userRow.status === userConst.status.BAN || !valid) {
+			await recordPasswordLoginFailure(c);
+			throw new BizError(t('invalidCredentials'));
+		}
+		const { default: twoFactor } = await import('./two-factor-service');
+		const factor = await twoFactor.row(c, userRow.userId);
+		if (factor) await twoFactor.consume(c, factor, params.code);
+		await securityRateLimit.loginSuccess(c, email);
+		await userService.upgradePasswordHash(c, userRow, password);
+	}
+
+}
+
+export default publicService
