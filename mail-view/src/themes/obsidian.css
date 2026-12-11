@@ -1,0 +1,81 @@
+/* ═══════════════════════════════════════════════════
+   Theme: Obsidian Prism 黑曜棱镜
+   Deep obsidian surfaces, prism gradient accents
+   sky #7dd3fc → violet #a78bfa → pink #f472b6
+   ═══════════════════════════════════════════════════ */
+
+[data-color-theme="obsidian"] {
+  --xi-orb-1: rgba(125,211,252,0.55);
+  --xi-orb-2: rgba(167,139,250,0.55);
+  --xi-orb-3: rgba(244,114,182,0.45);
+  --xi-orb-bg-top:    rgba(42,33,64,0.55);
+  --xi-orb-bg-bottom: rgba(18,16,28,0.65);
+  --xi-orb-card-border: rgba(167,139,250,0.32);
+
+  --el-color-primary:         #8b5cf6;
+  --el-color-primary-dark-2:  #7c3aed;
+  --el-color-primary-light-3: #a78bfa;
+  --el-color-primary-light-5: #c4b5fd;
+  --el-color-primary-light-7: #ddd6fe;
+  --el-color-primary-light-8: #ede9fe;
+  --el-color-primary-light-9: #f5f3ff;
+
+  --xi-gradient:              linear-gradient(120deg, #7dd3fc, #a78bfa 55%, #f472b6);
+  --xi-gradient-hover:        linear-gradient(120deg, #38bdf8, #8b5cf6 55%, #ec4899);
+  --xi-shadow-sm:             0 1px 2px rgba(139,92,246,0.10);
+  --xi-shadow:                0 1px 3px rgba(139,92,246,0.14), 0 1px 2px rgba(0,0,0,0.20);
+  --xi-shadow-md:             0 4px 6px -1px rgba(139,92,246,0.16), 0 2px 4px -2px rgba(0,0,0,0.25);
+  --xi-shadow-lg:             0 10px 15px -3px rgba(139,92,246,0.20), 0 4px 6px -4px rgba(0,0,0,0.30);
+  --xi-shadow-card:           0 1px 3px rgba(0,0,0,0.25), 0 0 0 1px rgba(167,139,250,0.10), inset 0 1px 0 rgba(255,255,255,0.05);
+  --xi-shadow-card-hover:     0 8px 25px -5px rgba(139,92,246,0.30), 0 0 0 1px rgba(167,139,250,0.22), inset 0 1px 0 rgba(255,255,255,0.08);
+  --aside-right-border:       0 0 18px rgba(139,92,246,0.12);
+  --choose-account-background: #ede9fe;
+  --email-hover-background:   #f5f3ff;
+  --login-switch-color:       #8b5cf6;
+}
+
+/* Deep obsidian dark surfaces */
+.dark[data-color-theme="obsidian"],
+.dark [data-color-theme="obsidian"] {
+  --el-bg-color: #0d0b16;
+  --el-bg-color-page: #08070e;
+  --el-bg-color-overlay: #17142a;
+  --el-fill-color: #1b1830;
+  --el-fill-color-light: #16132a;
+  --el-fill-color-lighter: #12101f;
+  --el-fill-color-extra-light: #0f0d1a;
+  --el-fill-color-dark: #211c3d;
+  --el-fill-color-darker: #28224a;
+  --el-fill-color-blank: #12101c;
+  --el-border-color: #2e2850 !important;
+  --el-border-color-light: #28224a;
+  --el-border-color-lighter: #211c3d;
+  --el-border-color-extra-light: #1b1830;
+  --el-border-color-dark: #3a3358;
+  --el-border-color-darker: #453d6e;
+  --el-text-color-primary: #ece9f7;
+  --el-text-color-regular: #c9c3e4;
+  --el-text-color-secondary: #9d97c4;
+  --el-text-color-placeholder: #6f6899;
+  --el-text-color-disabled: #4d4770;
+  --el-mask-color: rgba(4,3,10,0.75);
+
+  --extra-light-fill: #0f0d1a;
+  --light-ill: #141126;
+  --light-border: #2e2850;
+  --aside-backgound: #08070e;
+  --loadding-background: rgba(8,7,14,0.88);
+  --dark-border: #3a3358;
+  --base-fill: #12101c;
+  --regular-text-color: #b9b3d9;
+  --light-border-color: #28224a;
+  --base-border-color: #2e2850;
+  --secondary-text-color: #8b85b5;
+  --form-desc-color: #8b85b5;
+  --login-switch-color: #a78bfa;
+  --scrollbar-track-color: #3a3358;
+  --message-block-color: rgba(18,16,28,0.35);
+  --email-hover-background: #1e1938;
+  --choose-account-background: #2a2140;
+  --email-scroll-content-color: rgba(199,189,255,0.40);
+}
