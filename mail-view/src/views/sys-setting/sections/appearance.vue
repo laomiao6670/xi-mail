@@ -170,6 +170,7 @@ const colorThemes = [
   { id: 'amber',   background: 'linear-gradient(135deg, #f59e0b, #d97706)', label: 'Amber'   },
   { id: 'sky',     background: 'linear-gradient(135deg, #0ea5e9, #0284c7)', label: 'Sky'     },
   { id: 'purple',  background: 'linear-gradient(135deg, #a855f7, #9333ea)', label: 'Purple'  },
+  { id: 'obsidian', background: 'linear-gradient(135deg,#7dd3fc,#a78bfa,#f472b6)', label: '黑曜棱镜' },
 ]
 
 const layoutModes = computed(() => [
